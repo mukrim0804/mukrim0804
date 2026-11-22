@@ -24,19 +24,6 @@ Seluruh live demo di bawah ini dirancang **tanpa login** — terisi data awal ot
 
 ---
 
-### Architecture Highlight — Hybrid Inertia + Pinia Optimistic UI
-
-```mermaid
-flowchart LR
-    A["GET / (Initial Load)"] --> B["Laravel Controller"]
-    B -->|"Inertia Props (0 extra fetch)"| C["Vue 3 + Pinia Store"]
-    C -->|"0ms Optimistic Update + Deep Snapshot"| D["Background JSON Sync"]
-    D -->|"200 OK (1 UPDATE Fractional Index)"| E["Commit Position + Telemetry"]
-    D -->|"500 / 422 (Simulated Failure)"| F["Auto-Rollback Snapshot"]
-```
-
----
-
 ### Core Tech Stack
 
 **Backend & Architecture**
